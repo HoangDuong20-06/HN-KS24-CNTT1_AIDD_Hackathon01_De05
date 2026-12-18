@@ -14,7 +14,11 @@
 Ghi đường dẫn các tệp quy ước dự án, đặc tả và kế hoạch trong repository (giảng viên chấm trực tiếp trên các tệp này). Ghi rõ tệp và mục chứa quyết định của bạn về trường hợp tăng suất sau giờ chốt bếp (mục 4.3):
 
 ```text
-(Ghi tại đây)
+AGENTS.md
+docs/SPEC.md
+docs/PLAN.md
+Quyết định tăng suất sau giờ chốt bếp nằm ở mục 4.3 của docs/SPEC.md,
+tiểu mục “Quyết định giờ chốt bếp”.
 ```
 
 ---
@@ -96,8 +100,56 @@ POST /api/orders/3/quantity {"newQuantity":26} -> 409 {"error":"Kitchen cutoff h
 
 ## 6. Git, phạm vi sửa và build (mục 4.5)
 
-Dán kết quả `git log --oneline`, `git diff --stat <commit đầu> HEAD`, `git status` và `npm run build` (trong `frontend/`). Ghi 1–2 câu nhận xét: có tệp nào bị sửa ngoài phạm vi không.
+Lịch sử cục bộ được lập sau khi hoàn thành các phase. Commit đầu lấy từ ZIP starter-kit gốc và bỏ tệp `.env`. Các commit tiếp theo chia thay đổi thật theo tài liệu, backend, frontend và kiểm thử. Kết quả bên dưới chốt ở mốc `a859224` trước commit ghi lại chính phần bằng chứng này.
 
 ```text
-(Dán kết quả tại đây)
+$ git log --oneline a859224
+a859224 test: record API, database, and browser verification
+970dbbe feat: add React order workflows and pagination
+ff0724f feat: implement order capacity, delivery, and daily reporting APIs
+8dbd724 docs: add project rules, specification, and delivery plan
+dfa3402 chore: import original CateringBox starter kit
+
+$ git diff --stat dfa3402 a859224
+ .gitignore                                         |   4 +
+ AGENTS.md                                          |  11 +
+ .../java/com/cateringbox/config/CorsConfig.java    |   2 +-
+ .../java/com/cateringbox/config/JacksonConfig.java |  28 ++
+ .../controller/MealOrderController.java            |  34 +-
+ .../cateringbox/controller/ReportController.java   |  23 ++
+ .../com/cateringbox/dto/ChangeQuantityRequest.java |   3 +
+ .../cateringbox/dto/ChangeQuantityResponse.java    |   7 +
+ .../com/cateringbox/dto/DailyReportResponse.java   |   6 +
+ .../com/cateringbox/dto/DeliverOrderRequest.java   |  24 ++
+ .../exception/GlobalExceptionHandler.java          |   6 +
+ .../com/cateringbox/model/QuantityChangeLog.java   |  62 ++++
+ .../repository/MealOrderRepository.java            |  36 +++
+ .../cateringbox/repository/MenuItemRepository.java |  12 +
+ .../repository/QuantityChangeLogRepository.java    |   9 +
+ .../com/cateringbox/service/MealOrderService.java  | 212 +++++++++++--
+ .../src/main/resources/application.properties      |   2 +-
+ cateringbox-order/frontend/src/App.jsx             | 345 +++++++++++++++++++--
+ cateringbox-order/frontend/src/api/ordersApi.js    |  36 ++-
+ cateringbox-order/frontend/src/styles.css          |  11 +
+ docs/PHASE2-TESTS.md                               |  49 +++
+ docs/PHASE3-TESTS.md                               |  74 +++++
+ docs/PHASE4-TESTS.md                               |  71 +++++
+ docs/PHASE5-API.md                                 | 213 +++++++++++++
+ docs/PHASE5-QA.md                                  |  68 ++++
+ docs/PHASE5-UI.md                                  | 244 +++++++++++++++
+ docs/PLAN.md                                       |  99 ++++++
+ docs/SPEC.md                                       |  70 +++++
+ scripts/Test-Api.ps1                               | 238 ++++++++++++++
+ submission.md                                      |  53 +++-
+ 30 files changed, 1985 insertions(+), 67 deletions(-)
+
+$ git status --short
+(không có đầu ra)
+
+$ npm run build
+vite v5.4.21 building for production...
+✓ 32 modules transformed.
+✓ built in 593ms
 ```
+
+Phạm vi thay đổi gồm Backend, React, tài liệu, script kiểm thử và phiếu nộp. `init.sql`, `sample-agent.diff` và lockfile frontend giữ nguyên. Đã kiểm toàn bộ lịch sử cục bộ và không thấy `.env` hay các thư mục build được commit.

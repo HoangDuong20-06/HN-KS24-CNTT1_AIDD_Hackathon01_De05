@@ -7,7 +7,7 @@
 | 3. Mục 4.2 | 25 phút | Hoàn tất, đã kiểm thử API, MySQL và React |
 | 4. Mục 4.3 | 25 phút | Hoàn tất, đã kiểm thử API, MySQL và React |
 | 5. Testing, code review và phản biện | 30 phút | Hoàn tất QA cục bộ và chuẩn bị bằng chứng |
-| 6. Submission và Git | 15 phút | Chưa bắt đầu |
+| 6. Submission và Git | 15 phút | Đã lập lịch sử cục bộ và lưu bằng chứng; còn hoàn tất thông tin nộp và GitHub |
 | **Tổng** | **120 phút** | |
 
 Cuối mỗi phase, chạy Gradle `build test`, `npm run build`, `npm run test --if-present` và xem `git status`, `git diff --check`, `git diff --stat`, `git diff`. Xem cả phần staged nếu có. Ghi kết quả chạy thật và các mục chưa kiểm chứng. Các đường dẫn `backend/` và `frontend/` bên dưới thuộc `cateringbox-order/`.
@@ -97,3 +97,5 @@ Cuối mỗi phase, chạy Gradle `build test`, `npm run build`, `npm run test -
 - **Task** — Kiểm lịch sử gồm commit đầu đúng starter-kit chưa sửa (đối chiếu ZIP gốc, bỏ tệp mật khẩu), sau đó ít nhất ba commit tiến độ. Nếu chưa có commit đầu, dựng baseline từ ZIP gốc trước khi ghi các commit tiến độ. Điền thông tin, đường dẫn tài liệu, điểm quyết định giờ chốt bếp và kết quả build/Git. Đưa bài lên repository GitHub cá nhân theo tên lớp và dùng link để nộp.
 - **Nghiệm thu** — Có phiếu nộp đầy đủ, bằng chứng thật, build frontend thành công và cây làm việc sạch. Lịch sử không chứa bí mật hay thư mục sinh khi build. Repository và link nộp đúng tên/đích.
 - **Cách kiểm thử** — Chạy `git log --oneline`, `git diff --stat <commit đầu> HEAD`, `git status`, kiểm cả các tệp được theo dõi và lịch sử commit, chạy `npm run build`. Kiểm tra link và commit trên GitHub khi có quyền truy cập.
+
+- **Kết quả cục bộ** — Dựng commit đầu từ ZIP gốc, sau đó chia theo nhóm công việc đã hoàn thành bằng ngày commit thực tế. Đã kiểm `git status` sạch, diff và các path trong lịch sử, chạy build backend/frontend và ghi bằng chứng trong `submission.md`. Chưa đẩy lên GitHub.
