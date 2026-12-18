@@ -7,7 +7,7 @@
 | 3. Mục 4.2 | 25 phút | Hoàn tất, đã kiểm thử API, MySQL và React |
 | 4. Mục 4.3 | 25 phút | Hoàn tất, đã kiểm thử API, MySQL và React |
 | 5. Testing, code review và phản biện | 30 phút | Hoàn tất QA cục bộ và chuẩn bị bằng chứng |
-| 6. Submission và Git | 15 phút | Đã lập lịch sử cục bộ và lưu bằng chứng; còn hoàn tất thông tin nộp và GitHub |
+| 6. Submission và Git | 15 phút | Hoàn tất bàn giao cục bộ; chờ người nộp xác nhận thông tin và GitHub |
 | **Tổng** | **120 phút** | |
 
 Cuối mỗi phase, chạy Gradle `build test`, `npm run build`, `npm run test --if-present` và xem `git status`, `git diff --check`, `git diff --stat`, `git diff`. Xem cả phần staged nếu có. Ghi kết quả chạy thật và các mục chưa kiểm chứng. Các đường dẫn `backend/` và `frontend/` bên dưới thuộc `cateringbox-order/`.
@@ -93,9 +93,14 @@ Cuối mỗi phase, chạy Gradle `build test`, `npm run build`, `npm run test -
 
 ## Phase 6 · Submission và Git · 15 phút
 
-- **Tệp** — `submission.md`, ignore rules ở thư mục gốc nếu cần, lịch sử Git và metadata bài nộp.
+- **Tệp** — `README.md`, `submission.md`, ignore rules ở thư mục gốc nếu cần, lịch sử Git và metadata bài nộp.
 - **Task** — Kiểm lịch sử gồm commit đầu đúng starter-kit chưa sửa (đối chiếu ZIP gốc, bỏ tệp mật khẩu), sau đó ít nhất ba commit tiến độ. Nếu chưa có commit đầu, dựng baseline từ ZIP gốc trước khi ghi các commit tiến độ. Điền thông tin, đường dẫn tài liệu, điểm quyết định giờ chốt bếp và kết quả build/Git. Đưa bài lên repository GitHub cá nhân theo tên lớp và dùng link để nộp.
 - **Nghiệm thu** — Có phiếu nộp đầy đủ, bằng chứng thật, build frontend thành công và cây làm việc sạch. Lịch sử không chứa bí mật hay thư mục sinh khi build. Repository và link nộp đúng tên/đích.
 - **Cách kiểm thử** — Chạy `git log --oneline`, `git diff --stat <commit đầu> HEAD`, `git status`, kiểm cả các tệp được theo dõi và lịch sử commit, chạy `npm run build`. Kiểm tra link và commit trên GitHub khi có quyền truy cập.
 
-- **Kết quả cục bộ** — Dựng commit đầu từ ZIP gốc, sau đó chia theo nhóm công việc đã hoàn thành bằng ngày commit thực tế. Đã kiểm `git status` sạch, diff và các path trong lịch sử, chạy build backend/frontend và ghi bằng chứng trong `submission.md`. Chưa đẩy lên GitHub.
+### Kết quả bàn giao
+
+- Đã hoàn thiện README, đối chiếu bằng chứng mục 2–4 với log chạy thật và kiểm tra ba dòng phản biện mục 5. Các kết luận về mã trong patch là kết quả đọc mã. Bằng chứng HTTP/SQL do bản đã sửa tạo ra.
+- Java 17.0.19, Gradle Wrapper 8.10.2, build backend và `npm run build` đều đã kiểm tra thành công. Health, danh sách và báo cáo trả dữ liệu từ backend cục bộ. TODAY vẫn là `2026-12-16`, `init.sql` và `sample-agent.diff` giữ nguyên. Chưa phát hiện chức năng thiếu trong phạm vi 4.1–4.3 đã kiểm.
+- Commit đầu `dfa3402` lấy từ ZIP gốc, bỏ `.env`. Các nhóm thay đổi được commit sau khi hoàn thành phase với ngày ghi commit thực. Kết quả Git ở mốc trước khi cập nhật tài liệu cuối nằm trong mục 6 của phiếu nộp.
+- **Người nộp cần làm** — Xác nhận ba dòng phản biện, điền họ tên/lớp/link, xác nhận repository đúng tên theo đề. `origin` hiện có hậu tố `Hackathon05`, trong khi đề yêu cầu `_AIDD_Hackathon01`. Sau khi push, mở repository để kiểm tra nhánh, mã nguồn và `submission.md`, rồi nộp link. Bộ dữ liệu chấm riêng của giảng viên chưa được chạy.

@@ -4,8 +4,8 @@
 - **Họ và tên:**
 - **Lớp:**
 - **Link repository GitHub:**
-- **Hệ điều hành:** (Windows / macOS)
-- **Phiên bản Java, Node.js:**
+- **Hệ điều hành:** Windows 11
+- **Phiên bản Java, Node.js:** Java 17.0.19, Node.js 22.18.0
 
 ---
 
@@ -90,6 +90,8 @@ POST /api/orders/3/quantity {"newQuantity":26} -> 409 {"error":"Kitchen cutoff h
 
 ## 5. Phản biện mã agent – mục 4.4 (`sample-agent.diff`)
 
+Bảng này đối chiếu trực tiếp mã trong `sample-agent.diff` với đề. Hậu quả của patch được suy ra từ mã. Các ca kiểm trên bản đã sửa có trong [log trên MySQL](docs/PHASE5-API.md).
+
 | STT | Đoạn mã lỗi | Hậu quả khi chạy thật (ví dụ bằng dữ liệu mẫu) | Cách sửa đúng |
 |---|---|---|---|
 | 1 | Dòng 236, nhánh có `date` gọi `findByDeliveryDateOrderByIdAsc(date)` rồi bỏ qua bộ lọc `status` ở nhánh `else`. | Với `date=2026-12-18&status=PENDING`, patch sẽ giữ cả #6 CONFIRMED và #8 CANCELLED. Kết quả đúng đã kiểm chỉ gồm #5 và #7. | Áp dụng cả hai điều kiện bằng AND khi cùng có tham số, giữ thứ tự ID tăng dần. |
@@ -100,17 +102,18 @@ POST /api/orders/3/quantity {"newQuantity":26} -> 409 {"error":"Kitchen cutoff h
 
 ## 6. Git, phạm vi sửa và build (mục 4.5)
 
-Lịch sử cục bộ được lập sau khi hoàn thành các phase. Commit đầu lấy từ ZIP starter-kit gốc và bỏ tệp `.env`. Các commit tiếp theo chia thay đổi thật theo tài liệu, backend, frontend và kiểm thử. Kết quả bên dưới chốt ở mốc `a859224` trước commit ghi lại chính phần bằng chứng này.
+Lịch sử cục bộ được lập sau khi hoàn thành các phase. Commit đầu lấy từ ZIP starter-kit gốc và bỏ tệp `.env`. Các commit tiếp theo chia thay đổi thật theo tài liệu, backend, frontend và kiểm thử. Kết quả Git bên dưới chốt ở HEAD `e3f4758` trước khi ghi bằng chứng Phase 6.
 
 ```text
-$ git log --oneline a859224
+$ git log --oneline e3f4758
+e3f4758 docs: record local submission and Git verification
 a859224 test: record API, database, and browser verification
 970dbbe feat: add React order workflows and pagination
 ff0724f feat: implement order capacity, delivery, and daily reporting APIs
 8dbd724 docs: add project rules, specification, and delivery plan
 dfa3402 chore: import original CateringBox starter kit
 
-$ git diff --stat dfa3402 a859224
+$ git diff --stat dfa3402 e3f4758
  .gitignore                                         |   4 +
  AGENTS.md                                          |  11 +
  .../java/com/cateringbox/config/CorsConfig.java    |   2 +-
@@ -137,19 +140,25 @@ $ git diff --stat dfa3402 a859224
  docs/PHASE5-API.md                                 | 213 +++++++++++++
  docs/PHASE5-QA.md                                  |  68 ++++
  docs/PHASE5-UI.md                                  | 244 +++++++++++++++
- docs/PLAN.md                                       |  99 ++++++
+ docs/PLAN.md                                       | 101 ++++++
  docs/SPEC.md                                       |  70 +++++
  scripts/Test-Api.ps1                               | 238 ++++++++++++++
- submission.md                                      |  53 +++-
- 30 files changed, 1985 insertions(+), 67 deletions(-)
+ submission.md                                      | 111 +++++--
+ 30 files changed, 2042 insertions(+), 70 deletions(-)
 
 $ git status --short
 (không có đầu ra)
 
+$ .\gradlew.bat --offline --no-daemon build test
+> Task :test NO-SOURCE
+BUILD SUCCESSFUL in 11s
+
 $ npm run build
 vite v5.4.21 building for production...
 ✓ 32 modules transformed.
-✓ built in 593ms
+✓ built in 807ms
 ```
 
-Phạm vi thay đổi gồm Backend, React, tài liệu, script kiểm thử và phiếu nộp. `init.sql`, `sample-agent.diff` và lockfile frontend giữ nguyên. Đã kiểm toàn bộ lịch sử cục bộ và không thấy `.env` hay các thư mục build được commit.
+Kiểm tra cuối dùng Java 17.0.19 và Gradle Wrapper 8.10.2. Backend đang chạy cục bộ đọc được 6 món, 24 đơn hiện có và trả `today=2026-12-16` qua `GET /api/health`. Báo cáo 15/12/2026 trả 4 đơn, 100 suất, tỷ lệ 40% và 5.338.000 VND. Bằng chứng riêng ở mục 2–4 dùng bộ mẫu tách riêng.
+
+Phạm vi thay đổi gồm Backend, React, tài liệu, script kiểm thử và phiếu nộp. `init.sql`, `sample-agent.diff` và lockfile frontend giữ nguyên. `git ls-files` và kiểm tra lịch sử cục bộ xác nhận không track `.env`, `backend/build/`, `backend/.gradle/`, `frontend/node_modules/` và `frontend/dist/`. Phase 6 bổ sung README và cập nhật tài liệu bàn giao.
